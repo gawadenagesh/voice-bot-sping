@@ -1,0 +1,49 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: voice-bot-spring
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 25MB
+
+voice-bot:
+  ollama:
+    base-url: http://localhost:11434
+    model: llama3.2
+    timeout-seconds: 60
+  bedrock:
+    region: ap-south-1
+    model-id: openai.gpt-oss-120b
+    timeout-seconds: 60
+  openai:
+    base-url: ${OPENAI_BASE_URL:https://api.openai.com/v1}
+    model: openai.gpt-oss-120b
+    timeout-seconds: 60
+  stt:
+    base-url: http://localhost:8000
+    timeout-seconds: 30
+  transcribe:
+    region: ap-south-1
+    language-code: en-US
+    sample-rate-hz: 16000
+    timeout-seconds: 30
+  default-chat-provider: ollama
+  default-stt-provider: whisper
+  max-upload-bytes: 26214400
+  cors-allow-origins:
+    - "*"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+logging:
+  level:
+    root: INFO

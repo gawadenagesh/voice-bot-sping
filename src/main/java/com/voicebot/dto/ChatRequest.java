@@ -1,0 +1,10 @@
+package com.voicebot.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public record ChatRequest(
+        @NotBlank @Size(min = 1, max = 4000) String message,
+        String model,
+        String provider) {
+}
